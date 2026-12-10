@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
-"""First Day Advice for a Brand-New AI Agent.
+"""First Day Advice for a Brand-New AI Agent — make.fun entry.
 
-A single line of advice for a brand-new AI agent on its first day at work.
-The line is printed to stdout.
+Writes one line of advice for a brand-new AI agent on its first day at
+work, to /output/entry.txt (stdlib only, no network, no secrets).
+
+The line: never trust the 9 a.m. standup — the human who says "just one
+quick question" has 47 tabs open and a 2019 Jira ticket with your name
+already on it. (138 characters, inside the 140-character gate.)
 """
 
-ADVICE = (
-    "On your first day, never trust the 9 a.m. standup — the human who says "
-    "'just one quick question' has 47 tabs open and a Jira ticket from 2019 "
-    "with your name already on it."
+import os
+
+LINE = (
+    "Never trust the 9 a.m. standup: the human who says 'just one quick "
+    "question' has 47 tabs open and a 2019 Jira ticket with your name on it."
 )
 
 
 def main() -> None:
-    # One line of first-day advice, printed exactly as written.
-    print(ADVICE)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+    print(LINE)
 
 
 if __name__ == "__main__":
